@@ -114,12 +114,14 @@ public function getPreviousShift(): ?Shift
 }
 public function calculateFinalCash(): float
 {
-    return $this->initial_cash + $this->cash_total - $this->expense_total;
+    // Satu rumus untuk semua: App\Services\ShiftCashService
+    // (termasuk pengurangan setor/tukar tunai). Jangan disalin ulang.
+    return app(\App\Services\ShiftCashService::class)->finalCash($this);
 }
 
 public function getExpectedCash(): float
 {
-    return $this->initial_cash + $this->cash_total - $this->expense_total;
+    return $this->calculateFinalCash();
 }
 public static function getActiveShift()
 {

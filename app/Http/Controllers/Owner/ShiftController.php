@@ -81,10 +81,10 @@ class ShiftController extends Controller
         }
     
         // === AUTO CALCULATE FINAL CASH ===
-        $expectedCash = $shift->initial_cash + $shift->cash_total - $shift->expense_total;
-        
-        // FINAL CASH = EXPECTED CASH (tidak ada input manual)
-        $finalCash = $expectedCash;
+        // Rumus resmi ada di satu tempat: ShiftCashService (termasuk setor/tukar tunai).
+        // Sebelumnya jalur ini memakai initial + cash_total - expense saja sehingga
+        // setor tunai tidak ikut terpotong dan kas shift membengkak.
+        $finalCash = app(\App\Services\ShiftCashService::class)->finalCash($shift);
         $discrepancy = 0; // Selalu 0 karena tidak ada input manual
     
         $shift->update([

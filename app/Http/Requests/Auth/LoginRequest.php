@@ -77,6 +77,10 @@ class LoginRequest extends FormRequest
      */
     private function checkShiftBlocking(): void
     {
+        // Pastikan pengecekan shift terlantar sudah berjalan hari ini
+        // (pengganti cron di shared hosting).
+        app(\App\Services\ShiftAutoCloseService::class)->runIfDue();
+
         // Cek apakah ada shift yang di-auto-close dan masih blocked
         $hasBlockedShift = ShiftAutoClose::where('is_blocked', true)
             ->whereDate('auto_closed_date', '>=', now()->subDays(7)) // Cek 7 hari terakhir

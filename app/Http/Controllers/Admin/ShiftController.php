@@ -134,33 +134,17 @@ class ShiftController extends Controller
     // METHOD BARU: HITUNG REAL CASH TOTAL DARI DATA ASLI
     private function calculateRealCashTotal(Shift $shift): float
     {
-        $payments = Payment::where('created_by', $shift->user_id)
-            ->where('created_at', '>=', $shift->start_time)
-            ->where('created_at', '<=', $shift->end_time ?? now())
-            ->get();
-
-        $totalCashFromPayments = 0;
-        foreach ($payments as $payment) {
-            if ($payment->method === 'cash') {
-                $totalCashFromPayments += $payment->amount;
-            } elseif ($payment->method === 'split') {
-                $totalCashFromPayments += $payment->cash_amount;
-            }
-        }
-
-        $totalIncome = Income::where('shift_id', $shift->id)->sum('amount');
-        
-        return $totalCashFromPayments + $totalIncome;
+        // Satu rumus untuk semua: App\Services\ShiftCashService.
+        return app(\App\Services\ShiftCashService::class)->cashIn($shift);
     }
 
     // METHOD BARU: HITUNG REAL FINAL CASH DARI DATA ASLI
-private function calculateRealFinalCash(Shift $shift): float
-{
-    $realCashTotal = $this->calculateRealCashTotal($shift);
-    $totalCashTransfers = \App\Models\CashTransfer::where('shift_id', $shift->id)->sum('amount');
-    
-    return $shift->initial_cash + $realCashTotal - $shift->expense_total - $totalCashTransfers;
-}
+    private function calculateRealFinalCash(Shift $shift): float
+    {
+        // Satu rumus untuk semua: App\Services\ShiftCashService
+        // (initial + uang tunai masuk - pengeluaran - setor/tukar tunai).
+        return app(\App\Services\ShiftCashService::class)->finalCash($shift);
+    }
 
     // METHOD BARU: Hitung real final cash untuk shift lain (bukan shift aktif)
 private function calculateRealFinalCashForShift(Shift $shift): float

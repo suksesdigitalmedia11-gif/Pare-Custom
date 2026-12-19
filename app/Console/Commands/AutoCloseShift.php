@@ -35,8 +35,12 @@ class AutoCloseShift extends Command
         $this->info('Checking for unclosed shifts...');
         
         // Cari shift yang masih open (belum ditutup)
+        // Hanya shift yang DIMULAI SEBELUM hari ini yang dianggap terlantar.
+        // Tanpa batas ini, perintah ini berbahaya bila dijalankan siang hari:
+        // shift yang baru dibuka pagi ini akan ditutup dengan end_time kemarin.
         $openShifts = Shift::whereNull('end_time')
             ->where('status', 'open')
+            ->where('start_time', '<', now()->startOfDay())
             ->get();
         
         if ($openShifts->isEmpty()) {

@@ -41,6 +41,7 @@
                 <th class="px-4 py-3 text-right">Transfer</th>
                 <th class="px-4 py-3 text-right">Pemasukan Manual</th>
                 <th class="px-4 py-3 text-right">Pengeluaran</th>
+<th class="px-4 py-3 text-right">Setor/Tukar</th>
                 <th class="px-4 py-3 text-right">Kas Akhir</th>
                 <th class="px-4 py-3 text-right">Selisih</th>
                 <th class="px-4 py-3">Status</th>
@@ -103,6 +104,7 @@
                     <td class="px-4 py-3 text-right text-blue-600">Rp {{ number_format($transferTotal, 0, ',', '.') }}</td>
                     <td class="px-4 py-3 text-right text-blue-600">Rp {{ number_format($shift->income_total, 0, ',', '.') }}</td>
                     <td class="px-4 py-3 text-right text-red-600">Rp {{ number_format($shift->expense_total, 0, ',', '.') }}</td>
+<td class="px-4 py-3 text-right text-purple-600">Rp {{ number_format($shift->cashTransfers->sum('amount'), 0, ',', '.') }}</td>
                     <td class="px-4 py-3 text-right">
                         @if($shift->final_cash)
                             <span class="font-medium">Rp {{ number_format($shift->final_cash, 0, ',', '.') }}</span>

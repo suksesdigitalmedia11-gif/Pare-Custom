@@ -30,6 +30,10 @@ class CheckShiftBlocking
             return $next($request);
         }
 
+        // Pastikan pengecekan shift terlantar sudah berjalan hari ini.
+        // Tanpa ini, fitur blokir tidak pernah aktif di server tanpa cron.
+        app(\App\Services\ShiftAutoCloseService::class)->runIfDue();
+
         // Cek apakah ada shift yang di-block
         $hasBlockedShift = ShiftAutoClose::where('is_blocked', true)
             ->whereDate('auto_closed_date', '>=', now()->subDays(7))

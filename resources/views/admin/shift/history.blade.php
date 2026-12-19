@@ -52,6 +52,7 @@
                                 <th class="px-4 py-2">Kas Awal</th>
                                 <th class="px-4 py-2">Total Kas</th>
                                 <th class="px-4 py-2">Total Pengeluaran</th>
+                                <th class="px-4 py-2 text-right">Setor/Tukar</th>
                                 <th class="px-4 py-2">Kas Akhir</th>
                                 <th class="px-4 py-2">Selisih</th>
                                 <th class="px-4 py-2">Catatan</th>
@@ -66,6 +67,7 @@
                                     <td class="border px-4 py-2">Rp {{ number_format($shift->initial_cash, 0, ',', '.') }}</td>
                                     <td class="border px-4 py-2">Rp {{ number_format($shift->cash_total, 0, ',', '.') }}</td>
                                     <td class="border px-4 py-2">Rp {{ number_format($shift->expense_total, 0, ',', '.') }}</td>
+<td class="px-4 py-3 text-right text-purple-600">Rp {{ number_format($shift->cashTransfers->sum('amount'), 0, ',', '.') }}</td>
                                     <td class="border px-4 py-2">{{ $shift->final_cash ? 'Rp ' . number_format($shift->final_cash, 0, ',', '.') : '-' }}</td>
                                     <td class="border px-4 py-2">{{ $shift->discrepancy ? 'Rp ' . number_format($shift->discrepancy, 0, ',', '.') : '-' }}</td>
                                     <td class="border px-4 py-2">{{ $shift->notes ?? '-' }}</td>

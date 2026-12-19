@@ -5,6 +5,7 @@ namespace App\Traits;
 use App\Models\SalesOrder;
 use App\Models\Payment;
 use App\Models\Shift;
+use App\Services\ShiftCashService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -246,7 +247,12 @@ trait ManagesPayments
         $realCash = $this->calculateRealCashTotalForShift($shift);
         // Jika tidak diberikan, gunakan nilai final_cash saat ini (backward-compatible)
         $oldFinalCash = $oldFinalCashBefore ?? $shift->final_cash;
-        $newFinalCash = $shift->initial_cash + $realCash - $shift->expense_total;
+        // Kas akhir WAJIB mengurangi setor/tukar tunai.
+        // Sebelumnya baris ini hanya `initial + realCash - expense`, sehingga
+        // setiap kali pembayaran diubah pada shift yang sudah ditutup, kas
+        // shift itu (dan semua shift sesudahnya lewat cascade) membengkak
+        // sebesar total setor tunai. Rumus resmi ada di ShiftCashService.
+        $newFinalCash = app(ShiftCashService::class)->finalCash($shift);
         
         $shift->update([
             'cash_total' => $realCash,
@@ -276,21 +282,8 @@ trait ManagesPayments
 
     protected function calculateRealCashTotalForShift(Shift $shift): float
     {
-        $totalCashPayments = Payment::where('created_by', $shift->user_id)
-            ->where('created_at', '>=', $shift->start_time)
-            ->where('created_at', '<=', $shift->end_time ?? now())
-            ->where(function($q) {
-                $q->where('method', 'cash')
-                  ->orWhere('method', 'split');
-            })
-            ->get()
-            ->sum(function($p) {
-                return $p->method === 'cash' ? $p->amount : $p->cash_amount;
-            });
-
-        $totalIncome = \App\Models\Income::where('shift_id', $shift->id)->sum('amount');
-
-        return (float)($totalCashPayments + $totalIncome);
+        // Satu rumus untuk semua: lihat App\Services\ShiftCashService.
+        return app(ShiftCashService::class)->cashIn($shift);
     }
 
     /**
