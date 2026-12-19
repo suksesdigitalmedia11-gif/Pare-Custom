@@ -334,7 +334,7 @@
                                     <tr class="bg-gray-100 font-semibold">
                                         <td class="px-4 py-2">Total Diharapkan (Tunai)</td>
                                         <td class="px-4 py-2 text-right">
-                                            Rp {{ number_format($shift->initial_cash + $cashLunas + $cashDp + $cashPelunasan + $shift->income_total - $shift->expense_total, 0, ',', '.') }}
+                                            Rp {{ number_format($shift->initial_cash + $cashLunas + $cashDp + $cashPelunasan + $shift->income_total - $shift->expense_total - $shift->cashTransfers->sum('amount'), 0, ',', '.') }}
                                         </td>
                                     </tr>
                                 </tbody>
@@ -356,7 +356,7 @@
                                     <tr class="bg-gray-100 font-semibold">
                                         <td class="px-4 py-2">Total Diharapkan</td>
                                         <td class="px-4 py-2 text-right">
-                                            Rp {{ number_format($shift->initial_cash + $totalPendapatan + $shift->income_total - $shift->expense_total, 0, ',', '.') }}
+                                            Rp {{ number_format($shift->initial_cash + $totalPendapatan + $shift->income_total - $shift->expense_total - $shift->cashTransfers->sum('amount'), 0, ',', '.') }}
                                         </td>
                                     </tr>
                                     <tr class="border-b">
@@ -404,7 +404,7 @@ Transfer Total : + Rp {{ number_format($transferLunas + $transferDp + $transferP
 Pemasukan Manual: + Rp {{ number_format($shift->income_total, 0, ',', '.') }}
 Pengeluaran    : - Rp {{ number_format($shift->expense_total, 0, ',', '.') }}
 --------------------------------
-TOTAL DIHARAPKAN: Rp {{ number_format($shift->initial_cash + $totalPendapatan + $shift->income_total - $shift->expense_total, 0, ',', '.') }}
+TOTAL DIHARAPKAN: Rp {{ number_format($shift->initial_cash + $totalPendapatan + $shift->income_total - $shift->expense_total - $shift->cashTransfers->sum('amount'), 0, ',', '.') }}
 @if($shift->final_cash)
 KAS AKTUAL     : Rp {{ number_format($shift->final_cash, 0, ',', '.') }}
 SELISIH        : @if($shift->discrepancy < 0)-@else+@endif Rp {{ number_format(abs($shift->discrepancy), 0, ',', '.') }}

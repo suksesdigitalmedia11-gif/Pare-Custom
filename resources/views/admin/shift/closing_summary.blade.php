@@ -244,7 +244,7 @@
                 <tr><td>Kas Penjualan</td><td style="text-align:right;">Rp {{ number_format($cashLunas+$cashDp+$cashPelunasan,0,',','.') }}</td></tr>
                 <tr><td>Pemasukan Manual</td><td style="text-align:right;">Rp {{ number_format($shift->income_total,0,',','.') }}</td></tr>
                 <tr><td>Pengeluaran</td><td style="text-align:right;">Rp {{ number_format($shift->expense_total,0,',','.') }}</td></tr>
-                <tr><th>Total Diharapkan</th><th style="text-align:right;">Rp {{ number_format($shift->initial_cash + $cashLunas + $cashDp + $cashPelunasan + $shift->income_total - $shift->expense_total,0,',','.') }}</th></tr>
+                <tr><th>Total Diharapkan</th><th style="text-align:right;">Rp {{ number_format($shift->initial_cash + $cashLunas + $cashDp + $cashPelunasan + $shift->income_total - $shift->expense_total - $shift->cashTransfers->sum('amount'),0,',','.') }}</th></tr>
                 <tr><td>Kas Aktual</td><td style="text-align:right;">Rp {{ number_format($shift->final_cash,0,',','.') }}</td></tr>
             </table>
             <div class="discrepancy">

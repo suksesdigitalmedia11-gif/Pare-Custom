@@ -120,7 +120,7 @@
                 @foreach ($shifts as $shift)
                     @php
                         $kasPenjualan = $shift->cash_total - $shift->income_total;
-                        $kasDiharapkan = $shift->initial_cash + $shift->cash_total - $shift->expense_total;
+                        $kasDiharapkan = $shift->initial_cash + $shift->cash_total - $shift->expense_total - $shift->cashTransfers->sum('amount');
                     @endphp
                     <tr>
                         <td>{{ $shift->user->name }}</td>

@@ -464,7 +464,7 @@ Transfer Total : + Rp {{ number_format($transferLunas + $transferDp + $transferP
 Pemasukan Manual: + Rp {{ number_format($shift->income_total, 0, ',', '.') }}
 Pengeluaran    : - Rp {{ number_format($shift->expense_total, 0, ',', '.') }}
 --------------------------------
-TOTAL DIHARAPKAN: Rp {{ number_format($shift->initial_cash + $totalPendapatan + $shift->income_total - $shift->expense_total, 0, ',', '.') }}
+TOTAL DIHARAPKAN: Rp {{ number_format($shift->initial_cash + $totalPendapatan + $shift->income_total - $shift->expense_total - $shift->cashTransfers->sum('amount'), 0, ',', '.') }}
 @if($shift->final_cash)
 KAS AKTUAL     : Rp {{ number_format($shift->final_cash, 0, ',', '.') }}
 SELISIH        : @if($shift->discrepancy < 0)-@else+@endif Rp {{ number_format(abs($shift->discrepancy), 0, ',', '.') }}

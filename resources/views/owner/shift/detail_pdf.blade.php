@@ -257,7 +257,7 @@
             <tr style="border-top: 2px solid #333;">
                 <td><strong>Total Diharapkan</strong></td>
                 <td class="text-right"><strong>Rp</strong></td>
-                <td class="text-right"><strong>{{ number_format($shift->initial_cash + $cashLunas + $cashDp + $cashPelunasan + $shift->income_total - $shift->expense_total, 0, ',', '.') }}</strong></td>
+                <td class="text-right"><strong>{{ number_format($shift->initial_cash + $cashLunas + $cashDp + $cashPelunasan + $shift->income_total - $shift->expense_total - $shift->cashTransfers->sum('amount'), 0, ',', '.') }}</strong></td>
                 <td></td>
             </tr>
             <tr>
